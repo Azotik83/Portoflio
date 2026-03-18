@@ -21,18 +21,15 @@ export default function Navbar({ theme, toggleTheme }) {
       <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         
         {/* Logo */}
-        <a href="#home" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <a href="#home" style={{ display: 'flex', alignItems: 'center' }}>
           <img src="/logo.jpg" alt="Logo de Axel" className="logo-img" />
-          <span style={{ fontFamily: 'var(--font-heading)', fontWeight: '700', fontSize: '1.2rem' }}>
-            Axel
-          </span>
         </a>
 
         {/* Links */}
-        <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
-          <a href="#projects" style={{ fontWeight: 500 }} className="nav-link">Projets</a>
-          <a href="#about" style={{ fontWeight: 500 }} className="nav-link">À propos</a>
-          <a href="#contact" style={{ fontWeight: 500 }} className="nav-link">Contact</a>
+        <div style={{ display: 'flex', gap: 'clamp(0.5rem, 3vw, 2rem)', alignItems: 'center' }}>
+          <a href="#projects" style={{ fontWeight: 500, fontSize: 'clamp(0.85rem, 2.5vw, 1rem)' }} className="nav-link">Projets</a>
+          <a href="#about" style={{ fontWeight: 500, fontSize: 'clamp(0.85rem, 2.5vw, 1rem)' }} className="nav-link">À propos</a>
+          <a href="#contact" style={{ fontWeight: 500, fontSize: 'clamp(0.85rem, 2.5vw, 1rem)' }} className="nav-link">Contact</a>
           
           <button 
             onClick={toggleTheme}

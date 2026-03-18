@@ -5,7 +5,32 @@ import VideoText from '../components/VideoText';
 
 export default function Hero() {
   return (
-    <Section id="home" className="hero-section" style={{ position: 'relative', minHeight: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '80px 1.5rem 40px' }}>
+    <Section id="home" className="hero-section" style={{ position: 'relative', minHeight: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '80px 1.5rem 40px', overflow: 'hidden' }}>
+      
+      {/* Massive Name Watermark */}
+      <motion.div 
+        initial={{ opacity: 0, y: -50 }}
+        animate={{ opacity: 0.03, y: 0 }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
+        style={{ 
+          position: 'absolute', 
+          top: '10%', 
+          left: '50%', 
+          transform: 'translateX(-50%)',
+          textAlign: 'center', 
+          fontSize: 'clamp(4rem, 15vw, 12rem)', 
+          fontWeight: 900, 
+          color: 'var(--text-color)', 
+          pointerEvents: 'none', 
+          lineHeight: 0.85, 
+          whiteSpace: 'nowrap',
+          zIndex: 0,
+          fontFamily: 'var(--font-heading)'
+        }}
+      >
+        AXEL<br/>ALGARIN<br/>SCEMAMA
+      </motion.div>
+
       <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2rem', zIndex: 20 }}>
         
         <motion.div
@@ -15,16 +40,17 @@ export default function Hero() {
           style={{
             background: 'var(--card-bg)',
             border: '1px solid var(--border-color)',
-            padding: '0.5rem 1rem',
+            padding: '0.6rem 1.2rem',
             borderRadius: '100px',
             color: 'var(--text-muted)',
-            fontSize: '0.9rem',
+            fontSize: 'max(0.75rem, 1.5vw)',
             fontWeight: 500,
-            letterSpacing: '0.5px',
-            display: 'inline-block'
+            letterSpacing: '1px',
+            display: 'inline-block',
+            textTransform: 'uppercase'
           }}
         >
-          👋 Bienvenue dans mon univers
+          <span style={{ color: 'var(--text-color)', fontWeight: 700 }}>Axel Algarin Scemama</span> <span style={{ color: 'var(--accent-color)', margin: '0 8px' }}>•</span> Portfolio
         </motion.div>
 
         <h1 style={{ fontSize: 'clamp(3rem, 6vw, 5rem)', letterSpacing: '-1px' }}>

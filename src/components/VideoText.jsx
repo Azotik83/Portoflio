@@ -5,8 +5,10 @@ export default function VideoText({ text, videoSrc }) {
   const containerRef = useRef(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [isHovered, setIsHovered] = useState(false);
+  const [hasHover, setHasHover] = useState(true);
 
   useEffect(() => {
+    setHasHover(window.matchMedia('(hover: hover)').matches);
     // Update dimensions on mount and window resize
     const updateSize = () => {
       if (containerRef.current) {
@@ -34,9 +36,9 @@ export default function VideoText({ text, videoSrc }) {
         cursor: 'pointer',
         zIndex: isHovered ? 50 : 1
       }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onPointerDown={() => setIsHovered(!isHovered)} // Support tactiles
+      onMouseEnter={() => { if (hasHover) setIsHovered(true); }}
+      onMouseLeave={() => { if (hasHover) setIsHovered(false); }}
+      // onPointerDown is completely removed to prevent mobile taps from getting stuck in exploded view
     >
       {/* 1. Texte invisible pour la structure de base */}
       <span style={{ visibility: 'hidden', padding: '0 5px' }}>{text}</span>
