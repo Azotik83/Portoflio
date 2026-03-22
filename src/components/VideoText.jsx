@@ -91,44 +91,55 @@ export default function VideoText({ text, videoSrc }) {
         {text}
       </motion.span>
 
-      {/* 4. Le Masque SVG Standard (Visible uniquement quand NON survolé) */}
+      {/* 4. Le Masque Standard (Visible uniquement quand NON survolé) */}
+      {/* Sur iOS, le masquage SVG sur un élément <foreignObject> est souvent cassé.
+          Correction robuste : on place la vidéo HTML normalement, puis on superpose
+          par-dessus un SVG rempli de la couleur de fond (var(--bg-color)) avec
+          un trou transparent au milieu (le texte), laissant apparaître la vidéo ! */}
       {size.width > 0 && (
-        <motion.svg 
+        <motion.div 
           initial={false}
           animate={{ opacity: isHovered ? 0 : 1 }}
           transition={{ duration: 0.3 }}
-          width="100%" 
-          height="100%"
-          style={{ position: 'absolute', top: 0, left: 0, overflow: 'visible', pointerEvents: 'none' }}
+          style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}
         >
-          <defs>
-            <mask id={`mask-${text.replace(/\s+/g, '-')}`}>
-              <rect width="100%" height="100%" fill="black" />
-              <text 
-                x="50%" y="54%" 
-                dominantBaseline="middle" 
-                textAnchor="middle" 
-                fill="white"
-                fontWeight="900"
-                fontSize={size.height * 0.9}
-                style={{ fontFamily: 'inherit' }}
-              >
-                {text}
-              </text>
-            </mask>
-          </defs>
-          
-          <foreignObject width="100%" height="100%" mask={`url(#mask-${text.replace(/\s+/g, '-')})`}>
-            <video 
-              src={videoSrc} 
-              autoPlay 
-              loop 
-              muted 
-              playsInline 
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          {/* La vidéo joue en arrière-plan */}
+          <video 
+            src={videoSrc} 
+            autoPlay 
+            loop 
+            muted 
+            playsInline 
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+
+          {/* L'overlay SVG vient cacher les bords de la vidéo avec la couleur de fond du site */}
+          <svg style={{ position: 'absolute', inset: 0 }} width="100%" height="100%">
+            <defs>
+              <mask id={`mask-hole-${text.replace(/\s+/g, '-')}`}>
+                {/* Blanc = Opaque (on garde le fond), Noir = Transparent (on perce le trou) */}
+                <rect width="100%" height="100%" fill="white" />
+                <text 
+                  x="50%" y="54%" 
+                  dominantBaseline="middle" 
+                  textAnchor="middle" 
+                  fill="black"
+                  fontWeight="900"
+                  fontSize={size.height * 0.9}
+                  style={{ fontFamily: 'inherit' }}
+                >
+                  {text}
+                </text>
+              </mask>
+            </defs>
+            <rect 
+              width="100%" 
+              height="100%" 
+              fill="var(--bg-color)" 
+              mask={`url(#mask-hole-${text.replace(/\s+/g, '-')})`} 
             />
-          </foreignObject>
-        </motion.svg>
+          </svg>
+        </motion.div>
       )}
     </motion.span>
   );
